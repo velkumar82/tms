@@ -1,0 +1,17 @@
+{
+  "name": "Nadar TMS — Bus Attendance",
+  "short_name": "Nadar TMS",
+  "description": "Mark student bus attendance stop by stop — Nadar TMHNU, Theni.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0E2A3B",
+  "theme_color": "#0E2A3B",
+  "categories": ["education", "productivity"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

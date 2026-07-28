@@ -1,0 +1,51 @@
+============================================================
+  Nadar TMS — How to run / UPDATE on Windows (XAMPP/MySQL)
+============================================================
+
+node_modules is bundled, so you do NOT run "npm install".
+The backend is one file: server.js.
+
+>>> IF YOU ARE UPDATING FROM AN OLDER COPY, READ THIS <<<
+The database structure changed (new "assignments" table + driver login link).
+You MUST reload the schema, or the driver/incharge screens will error
+("Could not load your trip"). Reloading recreates the DB with sample data.
+
+------------------------------------------------------------
+STEP 1 — Extract into a NEW empty folder
+  Right-click the .zip -> "Extract All...".
+  Do NOT extract on top of your old nadar-tms folder. Use a fresh folder
+  (or delete the old folder first), so old files can't linger.
+
+STEP 2 — (Re)load the database  [MySQL must be running]
+  In the backend folder:
+     mysql -u root -p < db/schema.sql
+  This DROPS and recreates the "nadar_tms" database with the new tables
+  and demo data. (If MySQL root has no password, drop the -p.)
+
+STEP 3 — Password (only if your MySQL root has one)
+     copy .env.example .env       (then edit DB_PASSWORD)
+
+STEP 4 — Start
+     node server.js
+  Open http://localhost:5000/  (Build v6 should show on the login screen)
+
+STEP 5 — Clear the browser's old cached app (important after updating)
+  In the browser: F12 -> Application -> Service Workers -> Unregister,
+  then Application -> Clear storage -> Clear site data, then Ctrl+Shift+R.
+  Or just open in an Incognito window.
+
+------------------------------------------------------------
+HOW ASSIGNMENTS WORK NOW (what you asked for)
+  Admin -> "Assign route": pick a Route, choose "Both sessions
+  (morning + evening)", set Bus + Driver + Bus incharge, Save.
+  This is a STANDING assignment — it applies every day until you
+  change it (no need to assign per day). Use the pencil (edit) to reassign.
+
+  - Driver login (driver@nadartms.in) is linked to driver "Selvam",
+    who is assigned to ROUTE-001, so that driver sees their route/trip.
+  - Incharge (incharge@nadartms.in = Murugan) is assigned to the routes,
+    so today's morning AND evening trips appear automatically.
+
+Demo logins (password123):
+  admin@ / incharge@ / driver@ / parent@  nadartms.in
+------------------------------------------------------------
